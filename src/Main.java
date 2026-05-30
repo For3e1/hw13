@@ -71,29 +71,44 @@ class Order {
 public class Main {
     public static void main(String[] args) {
         // Создаем товары
-        Product p1 = new Product(1, "Laptop", 50000, "Electronics");
-        Product p2 = new Product(2, "Mouse", 1000, "Electronics");
+        Product product1 = new Product(1, "Laptop", 50000, "Electronics");
+        Product product2 = new Product(2, "Mouse", 1000, "Electronics");
+        Product product3 = new Product(3, "Keyboard", 2000, "Electronics");
 
         // Создаем корзины
-        Product[] basket1 = {p1, p2};
-        Product[] basket2 = {p1, p2};
-        Product[] basket3 = {p1};
+        Product[] basket1 = {product1, product2};
+        Product[] basket2 = {product1, product2};
+        Product[] basket3 = {product1, product3};
+        Product[] basket4 = {product2, product1}; // тот же состав, но другой порядок
 
         // Создаем заказы
         Order order1 = new Order("Alice", basket1);
         Order order2 = new Order("Alice", basket2);
         Order order3 = new Order("Bob", basket1);
         Order order4 = new Order("Alice", basket3);
+        Order order5 = new Order("Alice", basket4);
 
-        // Тестируем toString()
-        System.out.println(order1);
-        System.out.println(order2);
-        System.out.println(order3);
-        System.out.println(order4);
+        // Тестирование toString()
+        System.out.println("=== Тестирование toString() ===");
+        System.out.println("Order 1: " + order1);
+        System.out.println("Order 2: " + order2);
+        System.out.println("Order 3: " + order3);
+        System.out.println("Order 4: " + order4);
+        System.out.println("Order 5: " + order5);
 
-        // Тестируем equals()
-        System.out.println(order1.equals(order2));  // true
-        System.out.println(order1.equals(order3));  // false
-        System.out.println(order1.equals(order4));  // false
+        // Тестирование equals()
+        System.out.println("\n=== Тестирование equals() ===");
+        System.out.println("order1.equals(order2): " + order1.equals(order2) + " (должно быть true)");
+        System.out.println("order1.equals(order3): " + order1.equals(order3) + " (должно быть false)");
+        System.out.println("order1.equals(order4): " + order1.equals(order4) + " (должно быть false)");
+        System.out.println("order1.equals(order5): " + order1.equals(order5) + " (должно быть false - разный порядок товаров)");
+        System.out.println("order1.equals(order1): " + order1.equals(order1) + " (должно быть true)");
+
+        // Дополнительные тесты
+        System.out.println("\n=== Дополнительные тесты ===");
+        System.out.println("order1.equals(null): " + order1.equals(null) + " (должно быть false)");
+
+        Order order6 = new Order("Alice", new Product[]{product1, product2});
+        System.out.println("order1.equals(order6): " + order1.equals(order6) + " (должно быть true)");
     }
 }
